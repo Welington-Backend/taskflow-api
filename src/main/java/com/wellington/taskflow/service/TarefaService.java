@@ -46,6 +46,32 @@ public class TarefaService {
                 .orElseThrow(() -> new RuntimeException("Tarefa não encontrada."));
     }
 
+    public Tarefa atualizar(Long id, Tarefa dadosAtualizados) {
+        Usuario usuario = getUsuarioLogado();
+
+        Tarefa tarefaExistente = repository.findByIdAndUsuario(id, usuario)
+                .orElseThrow(() -> new RuntimeException("Tarefa não encontrada."));
+
+        if (dadosAtualizados.getTitulo() != null) {
+            tarefaExistente.setTitulo(dadosAtualizados.getTitulo());
+        }
+        if (dadosAtualizados.getDescricao() != null) {
+            tarefaExistente.setDescricao(dadosAtualizados.getDescricao());
+        }
+        if (dadosAtualizados.getStatus() != null) {
+            tarefaExistente.setStatus(dadosAtualizados.getStatus());
+        }
+        if (dadosAtualizados.getPrioridade() != null) {
+            tarefaExistente.setPrioridade(dadosAtualizados.getPrioridade());
+        }
+        if (dadosAtualizados.getDataLimite() != null) {
+            tarefaExistente.setDataLimite(dadosAtualizados.getDataLimite());
+        }
+
+        return repository.save(tarefaExistente);
+    }
+
+
     public void deletar(Long id) {
         Usuario usuario = getUsuarioLogado();
 
